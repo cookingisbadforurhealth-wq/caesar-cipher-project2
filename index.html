@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تشفير وفك التشفير - تشفير قيصر</title>
+<style>
+    body {
+        background-color: #0a0a23;
+        color: #fff;
+        font-family: "Cairo", sans-serif;
+        text-align: center;
+        margin-top: 60px;
+    }
+    h1 {
+        color: #00c3ff;
+    }
+    textarea {
+        width: 80%;
+        height: 100px;
+        margin: 10px 0;
+        font-size: 16px;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        resize: none;
+    }
+    input {
+        padding: 5px;
+        width: 60px;
+        text-align: center;
+        font-size: 16px;
+        margin: 10px;
+        border-radius: 8px;
+        border: none;
+    }
+    button {
+        background-color: #00c3ff;
+        border: none;
+        padding: 10px 20px;
+        font-size: 16px;
+        border-radius: 8px;
+        cursor: pointer;
+        color: #000;
+        margin: 5px;
+        transition: 0.3s;
+    }
+    button:hover {
+        background-color: #0095c7;
+        color: #fff;
+    }
+    #output {
+        width: 80%;
+        height: 100px;
+        margin-top: 10px;
+        font-size: 16px;
+        padding: 10px;
+        border-radius: 10px;
+        border: none;
+        background: #1b1b3a;
+        color: #00ffb7;
+    }
+</style>
+</head>
+<body>
+    <h1>🔐 تشفير وفك التشفير بتشفير قيصر</h1>
+    <p>أدخل النص أدناه:</p>
+    <textarea id="text" placeholder="اكتب النص هنا..."></textarea><br>
+    <label>عدد الحروف للإزاحة:</label>
+    <input type="number" id="shift" value="3" min="1" max="25"><br>
+    <button onclick="encrypt()">تشفير</button>
+    <button onclick="decrypt()">فك التشفير</button>
+
+    <h3>الناتج:</h3>
+    <textarea id="output" readonly></textarea>
+
+<script>
+function caesarCipher(str, shift) {
+    const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const lowerAlphabet = 'abcdefghijklmnopqrstuvwxyz';
+    let result = '';
+
+    for (let i = 0; i < str.length; i++) {
+        let char = str[i];
+
+        if (alphabet.includes(char)) {
+            let newIndex = (alphabet.indexOf(char) + shift + 26) % 26;
+            result += alphabet[newIndex];
+        } 
+        else if (lowerAlphabet.includes(char)) {
+            let newIndex = (lowerAlphabet.indexOf(char) + shift + 26) % 26;
+            result += lowerAlphabet[newIndex];
+        } 
+        else {
+            result += char; // أي رمز أو مسافة تبقى نفسها
+        }
+    }
+    return result;
+}
+
+function encrypt() {
+    let text = document.getElementById("text").value;
+    let shift = parseInt(document.getElementById("shift").value);
+    document.getElementById("output").value = caesarCipher(text, shift);
+}
+
+function decrypt() {
+    let text = document.getElementById("text").value;
+    let shift = parseInt(document.getElementById("shift").value);
+    document.getElementById("output").value = caesarCipher(text, -shift);
+}
+</script>
+</body>
+</html>
